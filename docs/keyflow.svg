@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 344" width="1200" height="344" role="img" aria-labelledby="title desc">
+  <title id="title">KeyFlow</title>
+  <desc id="desc">Android 实体键映射模块。薄荷绿的音量加键、石墨色的音量减键和杏色电源键通过电路相连。</desc>
+  <defs>
+    <radialGradient id="background" cx="74%" cy="0%" r="82%">
+      <stop stop-color="#24484b"/><stop offset=".58" stop-color="#14282d"/><stop offset="1" stop-color="#0e191e"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#a1d9cd" opacity=".17"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".54" stop-color="white"/></linearGradient>
+    <mask id="grid"><rect x="340" width="860" height="344" fill="url(#fade)"/></mask>
+    <linearGradient id="side">
+      <stop stop-color="#36575b"/><stop offset=".45" stop-color="#233a40"/><stop offset=".55" stop-color="#11252c"/><stop offset="1" stop-color="#0a161c"/>
+    </linearGradient>
+    <linearGradient id="mint" x2="1" y2="1"><stop stop-color="#c7fff1"/><stop offset="1" stop-color="#65d7bd"/></linearGradient>
+    <linearGradient id="slate" x2="1" y2="1"><stop stop-color="#587a80"/><stop offset="1" stop-color="#253d45"/></linearGradient>
+    <linearGradient id="apricot" x2="1" y2="1"><stop stop-color="#ffe4c1"/><stop offset="1" stop-color="#ffae72"/></linearGradient>
+    <path id="outline" d="M-100-11 -21-51 Q0-61 21-51 L100-11 Q123 0 100 11 L21 51 Q0 61-21 51 L-100 11 Q-123 0-100-11Z"/>
+    <g id="housing">
+      <use xlink:href="#outline" y="46" fill="#051317" opacity=".45" transform="scale(1.08 1.04)"/>
+      <use xlink:href="#outline" y="42" fill="#061014" stroke="#071519" stroke-width="8"/>
+      <path d="M-111.5 0V33 Q-111.5 40-100 46 L-21 86 Q0 96 21 86 L100 46 Q111.5 40 111.5 33 V0Z" fill="url(#side)" stroke="#09191e" stroke-width="2"/>
+      <use xlink:href="#outline" y="7" fill="#102329"/>
+      <use xlink:href="#outline" y="3" fill="#547376"/>
+    </g>
+    <clipPath id="frame"><rect width="1200" height="344" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="344" fill="url(#background)"/>
+    <rect x="340" width="860" height="344" fill="url(#dots)" mask="url(#grid)"/>
+    <g fill="none" stroke="#82dcc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path opacity=".18" d="M485 365 791 212 665 149 817 73 606-33 M672 360 811 290 875 322 1236 141 M549 191 659 136 561 87 M991 127 1220 12 M1140 252 1226 295 M938 65 1120-26"/>
+      <path opacity=".48" d="M565 273 744 184 884 114 1024 184 884 254 744 184 M884 254V275L746 344 M1024 184 1182 105 1234 105 M884 114 690 17H631"/>
+      <path stroke="#ffca91" opacity=".6" d="M1024 184 1242 293 M1024 184 967 212 967 248 1086 308"/>
+    </g>
+    <g fill="#94efd9"><circle cx="565" cy="273" r="4"/><circle cx="884" cy="254" r="5"/><circle cx="884" cy="254" r="12" opacity=".16"/><circle cx="631" cy="17" r="3"/></g>
+    <circle cx="1086" cy="308" r="4" fill="#ffca91"/>
+    <g transform="translate(884 81)">
+      <use xlink:href="#housing"/><use xlink:href="#outline" fill="url(#mint)" stroke="#c5fff1" stroke-width="2"/>
+      <path d="M-28 0H28 M0-19V19" stroke="#133d3c" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(744 151)">
+      <use xlink:href="#housing"/><use xlink:href="#outline" fill="url(#slate)" stroke="#78979c" stroke-width="2"/>
+      <path d="M-28 0H28" stroke="#d9faf2" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1024 151)">
+      <use xlink:href="#housing"/><use xlink:href="#outline" fill="url(#apricot)" stroke="#ffe1bb" stroke-width="2"/>
+      <g transform="scale(1.24 .85)" stroke="#482f28" stroke-width="7.5" stroke-linecap="round" fill="none">
+        <path d="M-14-17 A23 23 0 1 0 14-17 M0-27V-3"/>
+      </g>
+    </g>
+    <g transform="translate(75 103)" fill="#f1fbfa">
+      <path fill="#94efd9" d="M0 0H17V86H0Z M23 43 58 0H80L45 43 80 86H58Z"/>
+      <circle cx="70" cy="43" r="9" fill="#ffca91"/>
+      <path fill-rule="evenodd" d="M146 59H102Q104 74 120 74Q131 74 138 68L145 79Q135 88 119 88C98 88 85 75 85 55C85 35 98 22 116 22Q148 22 146 59ZM102 48H130Q129 35 116 35Q105 35 102 48Z"/>
+      <path d="M150 24H169L184 67 198 24H216L191 92Q185 112 165 112H157V98H164Q173 98 176 87Z M226 0H282V16H244V36H278V52H244V86H226Z M294 0H311V86H294Z"/>
+      <path fill-rule="evenodd" d="M355 22C399 22 399 88 355 88C311 88 311 22 355 22ZM355 37C334 37 334 73 355 73C376 73 376 37 355 37Z"/>
+      <path d="M393 24H411L421 65 433 24H448L460 65 470 24H487L469 86H452L440 48 429 86H411Z"/>
+    </g>
+    <text x="78" y="257" font-family="'DejaVu Sans Mono',monospace" font-size="22" letter-spacing="5" fill="#a6c6c7">ANDROID<tspan fill="#65bba8">&#160;/&#160;</tspan>LSPOSED</text>
+  </g>
+</svg>
