@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.lyrnox.keyflow" android:versionCode="3" android:versionName="0.3.0">
+ <permission android:name="io.lyrnox.keyflow.SYNC" android:protectionLevel="signature"/>
+ <uses-permission android:name="io.lyrnox.keyflow.SYNC"/>
+ <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+ <application android:label="KeyFlow" android:icon="@drawable/keyflow" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
+  <provider android:name="io.github.libxposed.service.XposedProvider" android:authorities="io.lyrnox.keyflow.XposedService" android:exported="true"/>
+  <activity android:name=".Main" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <activity android:name=".ActionActivity" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+  <activity android:name=".SilentActivity" android:exported="true" android:excludeFromRecents="true" android:noHistory="true" android:showWhenLocked="true" android:turnScreenOn="false" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+  <service android:name=".Recorder" android:foregroundServiceType="microphone" android:exported="false"/>
+ </application>
+</manifest>

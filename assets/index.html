@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>KeyFlow</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;background:#101619;color:#eef4f4;max-width:640px;margin:auto;padding:24px 18px 125px;font:15px/1.65 system-ui,sans-serif;--a:#94efd9}header,label,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}h1{font-size:31px;letter-spacing:-1px;margin:0}small,h2{color:var(--a);font-size:13px;letter-spacing:1px}p{color:#a8babc;font-size:13px;margin:8px 0 12px}section{margin:16px 0;background:#1c262a;border-radius:21px;padding:14px 17px}h2{margin:0 0 6px}label{padding:10px 0;border-top:1px solid #ffffff10}label:first-child{border:0}button,select{font:inherit;color:inherit;background:#2b383e;border:0;border-radius:12px;padding:9px 12px}select{max-width:68%;font-size:14px;text-overflow:ellipsis}button{font-size:14px}input{accent-color:var(--a);max-width:42%}input[type=checkbox]{width:23px;height:23px}nav{gap:6px;flex-wrap:wrap}nav button{flex:1;white-space:nowrap;padding:10px 4px}.on,#save{color:#102723;background:var(--a);font-weight:bold}footer{position:fixed;bottom:0;left:0;right:0;background:#101619f7;padding:10px 18px 16px;text-align:center}#save{width:100%;max-width:604px;padding:14px;font-size:16px}#status{font-size:13px;color:var(--a);display:block;margin-bottom:5px}.badge{border:1px solid #4b6468;border-radius:30px;padding:4px 12px}#files button{display:block;width:100%;margin-top:8px}#warn{color:#ffca91}
+</style>
+<header><h1>KeyFlow</h1><small class="badge">0.3 · 静默录音</small></header>
+<div class="line"><p id="state"></p><button onclick="refresh()">刷新</button></div>
+<section><div class="line"><h2>系统端回执</h2><button id="test">检测 15 秒</button></div><div style="white-space:pre-line" id="diag">等待系统端…</div><p>检测期间试按音量键，规则照常执行。只显示最近事件。单击电源绑定关屏时沿用原生亮灭屏。</p></section>
+<section><label><b>启用手势</b><input id="enabled" type="checkbox"></label><label>替换原按键动作<input id="replace" type="checkbox"></label><p id="warn"></p></section>
+<nav id="tabs"></nav><section id="rows"></section>
+<section><h2>音量键识别</h2><label>连击间隔 <span id="g"></span><input id="gap" type="range" min="160" max="500" step="10"></label><label>长按时间 <span id="h"></span><input id="hold" type="range" min="300" max="1500" step="10"></label><p>双音量组合需在 120 ms 内按下。音量键 + 电源组合请先按住音量键，再按电源键。电源键沿用系统计时，单击始终保留亮灭屏。长按电源和紧急呼叫不参与映射。</p></section>
+<section><div class="line"><b>我的录音</b><button onclick="KF.testRecord()">开始 / 停止</button></div><p>需解锁并允许通知和麦克风。点文件导出，卸载前请备份。停止后可点顶部刷新。</p><div id="files"></div></section>
+<section><h2>第一次使用</h2><p>在 LSPosed 激活系统框架作用域并重启。先试音量键双击 → 短振动，确认后再开启替换。框架连接状态不代表钩子已生效。</p><button id="reset">重置草稿</button></section>
+<footer><span id="status"></span><button id="save">保存并同步</button></footer>
+<script>
+const $=id=>document.getElementById(id),empty=()=>({enabled:false,replace:false,gap:280,hold:550,map:{}});
+let info=JSON.parse(KF.read()),cfg=info.raw?JSON.parse(info.raw):empty(),tab='u';
+const groups={u:'音量＋',d:'音量－',p:'电源',b:'双音量',c:'组合键'};
+const items={u:[['1','单击'],['2','双击'],['3','三击'],['L','长按']],d:[['1','单击'],['2','双击'],['3','三击'],['L','长按']],p:[['1','单击'],['2','双击'],['3','三击']],b:[['1','同时短按'],['L','同时长按']],c:[['cu','音量＋ + 电源'],['cd','音量－ + 电源'],['cb','双音量 + 电源']]};
+function refresh(){if(KF.checkHooks)KF.checkHooks();info=JSON.parse(KF.read());$('state').textContent=info.state;$('files').replaceChildren();for(let f of info.files){let x=document.createElement('button');x.textContent='导出 '+f;x.onclick=()=>KF.export(f);$('files').append(x)}}
+$('test').onclick=()=>{let left=15,b=$('test');b.disabled=true;b.textContent='检测中 15';let timer=setInterval(()=>{KF.checkHooks();b.textContent='检测中 '+ --left;if(!left||document.hidden){clearInterval(timer);b.disabled=false;b.textContent='检测 15 秒'}},1000)};
+function summary(dirty=true){for(let k of ['enabled','replace'])cfg[k]=$(k).checked;for(let k of ['gap','hold'])cfg[k]=+$(k).value;$('g').textContent=cfg.gap+' ms';$('h').textContent=cfg.hold+' ms';$('warn').textContent=cfg.replace?'替换会影响长按连续调音、系统截图和无障碍组合键。未命中时仅补调音量。':'叠加模式 · 触发手势时仍执行系统原动作。';$('save').textContent=`保存并同步 · ${Object.keys(cfg.map).length} 条规则`;$('status').textContent=dirty?'有未保存的修改':''}
+function draw(){ $('tabs').replaceChildren();$('rows').replaceChildren();for(let [k,n] of Object.entries(groups)){let b=document.createElement('button');b.textContent=n;b.className=k==tab?'on':'';b.onclick=()=>{tab=k;draw()};$('tabs').append(b)}
+for(let [s,n] of items[tab]){let key=tab+s,l=document.createElement('label'),sel=document.createElement('select');l.textContent=n;sel.add(new Option('未绑定',''));for(let [a,t] of Object.entries(info.names))sel.add(new Option(t,a));sel.value=cfg.map[key]||'';sel.onchange=()=>{if(sel.value)cfg.map[key]=sel.value;else delete cfg.map[key];summary()};l.append(sel);$('rows').append(l)}}
+function init(){for(let k of ['enabled','replace','gap','hold']){let x=$(k);x[x.type=='checkbox'?'checked':'value']=cfg[k];x.oninput=()=>summary()}draw();summary(false)}
+$('save').onclick=()=>{$('status').textContent=KF.save(JSON.stringify(cfg))};$('reset').onclick=()=>{cfg=empty();init();summary()};init();refresh();
+</script></html>
